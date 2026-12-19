@@ -1,0 +1,190 @@
+﻿@model Assignment.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+    Layout = "~/Views/Shared/_GeneralLayout.cshtml";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-lwkBL0Pb+j7r8iHcKBCQfwrhqUQ1FiYkz4c3t5Wx4x19bKMOh3wFnCuLu3M8DgZWvR7Y0Xl5tIloDLl+D+gbg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+    }
+
+    .product-title {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 2em;
+        margin-bottom: 1em;
+        color: #34495e;
+    }
+
+    .product-info {
+        margin-bottom: 1em;
+    }
+
+    .product-details .product-container {
+        background: #fff;
+        box-shadow: 0 14px 28px rgba(0,0,0,0.15), 0 10px 10px rgba(0,0,0,0.12);
+        padding: 40px;
+        border-radius: 8px;
+    }
+
+    .product-details .product-title {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 2em;
+        margin-bottom: 1em;
+        color: #34495e;
+    }
+
+    .product-details .product-info {
+        margin-bottom: 1em;
+    }
+
+    .product-details .form-control {
+        margin-bottom: 1em;
+    }
+
+    .product-details .review {
+        margin-top: 2em;
+        margin-bottom: 1em;
+        font-size: 1.2em;
+        padding: 1em;
+        border-radius: 4px;
+        border: 1px solid #ddd;
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .product-details .review-text {
+        margin-bottom: 1em;
+        font-size: 1em;
+    }
+
+    .product-details .reviews {
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 14px 28px rgba(0,0,0,0.05), 0 10px 10px rgba(0,0,0,0.05);
+        margin-top: 20px;
+    }
+
+    .product-details .review {
+        display: flex;
+        margin-bottom: 20px;
+        padding: 20px;
+        border-radius: 5px;
+        background-color: #f2f2f2;
+        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+        align-items: center;
+    }
+
+     .product-details .review h3 {
+            margin-top: 0;
+            color: #34495e;
+            font-weight: bold;
+      }
+
+    .product-details .review-icon {
+        color: #888;
+        font-size: 1.5rem;
+        margin-right: 15px;
+    }
+
+    .review-content {
+        flex: 1;
+    }
+
+    .product-details .review-text {
+        color: #7f8c8d;
+    }
+</style>
+
+<div class="container my-5 product-details">
+    <div class="row justify-content-center">
+        <div class="col-md-10 product-container">
+            <button id="back-button" class="btn" onclick="window.history.back()">Go Back</button>
+            <div class="row">
+                <div class="col-md-6 mt-5">
+                    <img src="@("~/Images/" + Model.Image)" asp-append-version="true" class="img-fluid" />
+                </div>
+                <div class="col-md-6 mt-5">
+                    <h1 class="product-title">@Html.DisplayFor(model => model.Name)</h1>
+
+                    <div class="product-info">
+                        <h2>Price:</h2>
+                        <p>@Html.DisplayFor(model => model.Price)</p>
+                    </div>
+
+                    <div class="product-info">
+                        <h2>Description:</h2>
+                        <p>@Html.DisplayFor(model => model.Description)</p>
+                    </div>
+
+                    <form asp-controller="Cart" asp-action="buy" method="post">
+                        <div class="form-group">
+                            <label for="quantity">Quantity:</label>
+                            <input type="number" id="quantity" name="quantity" min="1" max="99" value="1" class="form-control">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <button type="submit" class="btn btn-primary btn-block">Add To Cart</button>
+                                <input type="hidden" name="Id" value="@Model.ID" />
+                            </div>
+                        </div>
+                    </form>
+
+
+                </div>
+            </div>
+            <br />
+            <br />
+            <div class="reviews">
+                <h2>Customer Reviews:</h2>
+                @if (Model.ProductOrders != null)
+                {
+                    foreach (var order in Model.ProductOrders)
+                    {
+                        if (order.ReviewSubmitted == "True")
+                        {
+                            <div class="review">
+                                <div class="review-icon">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div class="review-content">
+                                    <h3>@(order.Email.Substring(0, 2))******</h3>
+                                    @if (order.StarRating.HasValue)
+                                    {
+                                        <div class="star-rating">
+                                            @for (var i = 0; i < order.StarRating; i++)
+                                            {
+                                                <i class="fas fa-star"></i>
+                                            }
+                                            @for (var i = order.StarRating.Value; i < 5; i++)
+                                            {
+                                                <i class="far fa-star"></i>
+                                            }
+                                        </div>
+                                    }
+                                    <p class="review-text">@order.Review</p>
+                                    
+                                </div>
+                            </div>
+                        }
+                    }
+                }
+                @if (Model.ProductOrders == null || !Model.ProductOrders.Any())
+                {
+                    <p>No reviews yet. Be the first to review!</p>
+                }
+            </div>
+
+
+
+        </div>
+
+    </div>
+</div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.6.0/dist/js/bootstrap.bundle.min.js"></script>

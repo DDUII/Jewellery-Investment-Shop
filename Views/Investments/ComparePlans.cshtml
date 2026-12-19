@@ -1,0 +1,82 @@
+﻿@model IEnumerable<Assignment.Models.Investment>
+
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Compare Plans";
+    Layout = "~/Views/Shared/_GeneralLayout.cshtml";
+}
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.0.0/chartjs-plugin-datalabels.min.js"></script>
+<link rel="stylesheet" href="~/bootstrap/css/UserCalculator.css">
+
+<style>
+    .results-card-enhanced {
+        width: 90%;
+        margin: 0 auto;
+        padding: 20px;
+        border: 0.2px solid #bbbb;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+        .results-card-enhanced .card-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .results-card-enhanced .card-text {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+    .text-gold {
+        color: rgba(255, 215, 0, 1);
+    }
+
+    .text-orange {
+        color: rgba(255, 165, 0, 1);
+    }
+
+    .text-dark-orange {
+        color: rgba(255, 140, 0, 1);
+    }
+</style>
+
+<div class="container">
+    <h2>Compare Investment Plans</h2>
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>Plan Name</th>
+                <th>Initial Deposit</th>
+                <th>Investment Type</th>
+                <th>Regular Deposit</th>
+                <th>Deposit Frequency</th>
+                <th>Annual Interest Rate</th>
+                <!-- Add more columns as required -->
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var plan in Model)
+            {
+                <tr>
+                    <td>@plan.Name</td>
+                    <td>@plan.InitialDeposit</td>
+                    <td>@plan.InvestmentType</td>
+                    <td>@plan.RegularDeposit</td>
+                    <td>@plan.DepositFrequency</td>
+                    <td>@plan.AnnualInterestRate</td>
+                    <!-- Add more data cells as required -->
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a href="@Url.Action("UserCompareIndex", "Investments")" class="btn btn-secondary">Back to Plan Selection</a>
+
+</div>

@@ -1,0 +1,62 @@
+﻿
+@{
+    ViewData["Title"] = "DetailsBag";
+    Layout = "~/Views/Shared/_GeneralLayout.cshtml";
+}
+
+@model Assignment.Models.BagPawn
+
+<div class="container">
+    <div class="row">
+        <div class="col" style="text-align:center;font-family:initial;">
+            <h3>Details of Pawn ID: @Model.PawnId </h3>
+        </div>
+    </div>
+</div>
+<div class="table-responsive" style="margin-top:5%;margin-left:5%;margin-right:5%;">
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Label</th>
+                <th scope="col">Data</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row" style="font-family:initial">Category</th>
+                <td style="font-family:initial">@Model.Category</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Brand</th>
+                <td style="font-family:initial">@Model.Brand</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Item Name</th>
+                <td style="font-family:initial">@Model.ItemName</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Condition</th>
+                <td style="font-family:initial">@Model.Condition</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Authenticity Card</th>
+                <td style="font-family:initial">@Model.HaveAuthenticityCard</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Dust Bag</th>
+                <td style="font-family:initial">@Model.HaveDustBag</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Original Box</th>
+                <td style="font-family:initial">@Model.HaveOriginalBox</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Receipt</th>
+                <td style="font-family:initial">@Model.HaveReceipt</td>
+            </tr>
+        </tbody>
+    </table>
+    <h4 style="font:initial;font-size:large;">Picture of Item:</h4>
+    <img src="@Model.ItemImage" style="width:25%;" />
+</div>
+

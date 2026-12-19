@@ -1,0 +1,548 @@
+﻿@model List<Assignment.Models.TelemetryData>
+
+@{
+    ViewBag.Title = "Telemetry Data";
+}
+@using System.Text.Json
+@{
+    var telemetryJson = JsonSerializer.Serialize(ViewData.Model);
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+<style>
+    /* Styles for the notification bell */
+    #notificationBell {
+        position: absolute;
+        top: 40px;
+        right: 300px;
+        font-size: 24px;
+        cursor: pointer;
+        color: #333;
+        transition: color 0.3s;
+    }
+
+        #notificationBell:hover {
+            color: #007BFF; /* Blue color on hover */
+        }
+
+    /* Updated styles for the dropdown */
+    #notificationDropdown {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 1000px; /* Increased width */
+        max-height: 450px; /* Increased height */
+        overflow-y: auto;
+        background: linear-gradient(135deg, #f3eff5, #fefefe); /* Gradient background */
+        border: 1px solid #ccc;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        border-radius: 10px; /* Larger border-radius for a modern look */
+        padding: 20px;
+        display: none;
+        z-index: 1002;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+        /* Styles for the header */
+        #notificationDropdown .header {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Updated styles for the close button */
+        #notificationDropdown button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: transparent;
+            border: none;
+            font-size: 24px; /* Slightly larger close icon */
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        /* Styles for the list items */
+        #notificationDropdown ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        #notificationDropdown li {
+            padding: 15px; /* More padding for better spacing */
+            border-bottom: 1px solid #eee;
+            font-size: 18px; /* Larger font size for readability */
+            transition: background-color 0.2s;
+        }
+
+            #notificationDropdown li:hover {
+                background-color: #f5f5f5; /* Hover effect */
+            }
+
+            #notificationDropdown li:last-child {
+                border-bottom: none;
+            }
+</style>
+
+<style>
+    #telemetryContainer {
+        background-color: #f4f4f4;
+        font-family: Arial, sans-serif;
+        position: relative;
+    }
+
+        #telemetryContainer .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #telemetryContainer h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        #telemetryContainer .chart-card {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #telemetryContainer .btn {
+            display: inline-block;
+            background-color: #007BFF;
+            color: #fff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+            #telemetryContainer .btn:hover {
+                background-color: #0056b3;
+            }
+
+        #telemetryContainer canvas {
+            max-width: 100%;
+            height: auto;
+        }
+</style>
+
+<style>
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+    }
+
+    .modal-content {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: #fff;
+        padding: 20px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        border-radius: 5px;
+        z-index: 1001;
+        height: 250px; /* Setting a fixed height */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+</style>
+
+<div class="modal-overlay" id="temperatureModal" style="display: none;">
+    <div class="modal-content">
+        <p>Error: Temperature exceeds 30 degrees!</p>
+        <p>Please go resolve by clicking the bell now!</p>
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<div id="telemetryContainer">
+    <div class="container">
+        <div id="notificationBell">
+            <i class="fas fa-bell"></i>
+        </div>
+        <div id="overlay"></div>
+
+        <div id="notificationDropdown">
+            <!-- Moved close button to the left side of the modal -->
+            <button onclick="closeNotificationModal()" style="position: absolute; top: -10px; left: -900px; background: transparent; border: none; font-size: 50px;">&times;</button>
+            <table>
+                <thead>
+                    <tr>
+                        </br>
+                        <th>Temperature</th>
+                        <th>Timestamp</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var data in Model)
+                    {
+                        if (data.Resolved == "No")
+                        {
+                            <tr>
+                                <td>@data.Temperature</td>
+                                <td>@data.TimeStamp</td>
+                                <td>
+                                    <!-- Removed the duplicate close button from here -->
+
+                                    <button class="btn btn-warning" data-toggle="modal" data-target="#resolveModal-@data.Id">Resolve Issue</button>
+
+                                    <!-- Resolve Modal -->
+                                    <form asp-action="UpdateResolve" method="post" enctype="multipart/form-data">
+                                        <input type="hidden" name="DataId" value="@data.Id" />
+                                        <div class="modal fade" id="resolveModal-@data.Id" tabindex="-1" role="dialog" aria-labelledby="resolveModalLabel-@data.Id" aria-hidden="true" data-backdrop="false">
+                                            <div class="modal-dialog" role="document">
+                                                <div class="modal-content" style="height:100% !important;">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title" id="resolveModalLabel-@data.Id">Resolve Issue</h5>
+                                                        <!-- Moved close button to the left side inside modal -->
+                                                        <button onclick="closeNotificationModal()" style="position: absolute; top: -10px; left: -900px; background: transparent; border: none; font-size: 50px;">&times;</button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        Are you sure you want to resolve this issue for @data.Temperature - @data.TimeStamp?
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                                        <button type="submit" class="btn btn-primary">Resolve Issue</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+
+
+
+
+        <h2>Telemetry Data</h2>
+        <!-- Button to add new telemetry data with an added ID -->
+        <div class="mb-4">
+            <form asp-controller="Telemetry" asp-action="AddTelemetry" method="post">
+                <input type="submit" id="autoClickBtn" class="btn" value="Add Simulated Telemetry Data" />
+            </form>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="chart-card">
+            <h5>Temperature</h5>
+            <canvas id="temperatureChart" width="400" height="200"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h5>Humidity</h5>
+            <canvas id="humidityChart" width="400" height="200"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h5>Light Level</h5>
+            <canvas id="lightLevelChart" width="400" height="200"></canvas>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+
+    <!-- Load Chart.js and SignalR libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/3.1.9/signalr.min.js"></script>
+    <script>
+        var connection = new signalR.HubConnectionBuilder()
+            .withUrl("/telemetryHub")
+            .build();
+
+        connection.start().catch(function (err) {
+            return console.error(err.toString());
+        });
+    </script>
+    <script>
+        // Function to format date in the desired format
+        function formatDate(dateString) {
+            let date = new Date(dateString);
+            let day = String(date.getDate()).padStart(2, '0');
+            let month = String(date.getMonth() + 1).padStart(2, '0'); // January is 0!
+            let year = date.getFullYear();
+            let hours = String(date.getHours()).padStart(2, '0');
+            let minutes = String(date.getMinutes()).padStart(2, '0');
+            let seconds = String(date.getSeconds()).padStart(2, '0');
+
+            return day + '/' + month + '/' + year + ' : ' + hours + ':' + minutes + ':' + seconds;
+        }
+
+        // Data from the server
+        var pastData = @Html.Raw(telemetryJson);
+        var pastTimestamps = pastData.map(d => formatDate(d.TimeStamp));
+        var pastTemperatures = pastData.map(d => d.Temperature);
+        console.log("Latest temperature data: " + pastTemperatures[pastTemperatures.length - 1]);
+
+        // Set up the chart with past data
+        var ctx = document.getElementById('temperatureChart').getContext('2d');
+        var temperatureChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: pastTimestamps.slice(-5),
+                datasets: [{
+                    label: 'Temperature',
+                    data: pastTemperatures.slice(-5),
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1,
+                    fill: false
+                }]
+            },
+            options: {
+                scales: {
+                    xAxes: [{
+                        type: 'time',
+                        distribution: 'linear',
+                        ticks: {
+                            callback: function (value, index, values) {
+                                return formatDate(value);
+                            }
+                        }
+                    }]
+                }
+            }
+        });
+
+        // Connect to the SignalR hub
+        var connection = new signalR.HubConnectionBuilder()
+            .withUrl("/telemetryHub")
+            .build();
+        function closeModal() {
+            document.getElementById("temperatureModal").style.display = "none";
+        }
+        // Log once the connection is successfully established
+        connection.start().then(function () {
+            console.log("SignalR connection started successfully.");
+        }).catch(function (err) {
+            console.error("Error starting SignalR connection: " + err.toString());
+        });
+
+        connection.on("ReceiveTemperatureUpdate", function (data) {
+            console.log("Received temperature: " + data.Temperature); // Log the received temperature for debugging
+
+
+
+            // If there are already 5 data points, remove the oldest one
+            if (temperatureChart.data.labels.length >= 5) {
+                temperatureChart.data.labels.shift();
+                temperatureChart.data.datasets[0].data.shift();
+            }
+
+            // Update the chart when new data is received
+            temperatureChart.data.labels.push(formatDate(data.Timestamp));
+            temperatureChart.data.datasets[0].data.push(data.Temperature);
+            temperatureChart.update();
+        });
+        var latestTemperature = temperatureChart.data.datasets[0].data.slice(-1)[0];
+
+        if (latestTemperature > 30) {
+            document.getElementById("temperatureModal").style.display = "block";
+        } else {
+            console.log("nothing happened");
+        }
+
+    </script>
+
+
+
+    <script>
+        // Function to format date in the desired format
+        function formatDate(dateString) {
+            let date = new Date(dateString);
+            let day = String(date.getDate()).padStart(2, '0');
+            let month = String(date.getMonth() + 1).padStart(2, '0'); // January is 0!
+            let year = date.getFullYear();
+            let hours = String(date.getHours()).padStart(2, '0');
+            let minutes = String(date.getMinutes()).padStart(2, '0');
+            let seconds = String(date.getSeconds()).padStart(2, '0');
+
+            return day + '/' + month + '/' + year + ' : ' + hours + ':' + minutes + ':' + seconds;
+        }
+
+        // Data from the server
+        var pastData = @Html.Raw(telemetryJson);
+        var pastTimestamps = pastData.map(d => formatDate(d.TimeStamp));
+        var pastHumidity = pastData.map(d => d.Humidity);
+
+        // Set up the chart with past data
+        var ctxHumidity = document.getElementById('humidityChart').getContext('2d');
+        var humidityChart = new Chart(ctxHumidity, {
+            type: 'line',
+            data: {
+                labels: pastTimestamps.slice(-5),
+                datasets: [{
+                    label: 'Humidity',
+                    data: pastHumidity.slice(-5),
+                    borderColor: 'rgba(1, 85, 192, 123)',
+                    borderWidth: 1,
+                    fill: false
+                }]
+            },
+            options: {
+                scales: {
+                    xAxes: [{
+                        type: 'time',
+                        distribution: 'linear',
+                        ticks: {
+                            callback: function (value, index, values) {
+                                return formatDate(value);
+                            }
+                        }
+                    }]
+                }
+            }
+        });
+
+        // Connect to the SignalR hub
+        var connection = new signalR.HubConnectionBuilder()
+            .withUrl("/telemetryHub")
+            .build();
+
+        connection.on("ReceiveHumidityUpdate", function (data) {
+            // If there are already 5 data points, remove the oldest one
+            if (humidityChart.data.labels.length >= 5) {
+                humidityChart.data.labels.shift();
+                humidityChart.data.datasets[0].data.shift();
+            }
+            // Update the chart when new data is received
+            humidityChart.data.labels.push(formatDate(data.Timestamp));
+            humidityChart.data.datasets[0].data.push(data.Humidity);
+            humidityChart.update();
+        });
+
+        connection.start().catch(function (err) {
+            return console.error(err.toString());
+        });
+    </script>
+    <script>
+        var pastLightLevels = pastData.map(d => d.LightLevel);
+
+        var ctxLightLevel = document.getElementById('lightLevelChart').getContext('2d');
+        var lightLevelChart = new Chart(ctxLightLevel, {
+            type: 'line',
+            data: {
+                labels: pastTimestamps.slice(-5),
+                datasets: [{
+                    label: 'Light Level',
+                    data: pastLightLevels.slice(-5),
+                    borderColor: 'rgba(153, 102, 255, 1)',
+                    borderWidth: 1,
+                    fill: false
+                }]
+            },
+            options: {
+                scales: {
+                    xAxes: [{
+                        type: 'time',
+                        distribution: 'linear',
+                        ticks: {
+                            callback: function (value, index, values) {
+                                return formatDate(value);
+                            }
+                        }
+                    }]
+                }
+            }
+        });
+
+        connection.on("ReceiveLightLevelUpdate", function (data) {
+            if (lightLevelChart.data.labels.length >= 5) {
+                lightLevelChart.data.labels.shift();
+                lightLevelChart.data.datasets[0].data.shift();
+            }
+            lightLevelChart.data.labels.push(formatDate(data.Timestamp));
+            lightLevelChart.data.datasets[0].data.push(data.LightLevel);
+            lightLevelChart.update();
+        });
+    </script>
+    <script>
+        // Function to simulate a button click
+        function autoClick() {
+            document.getElementById("autoClickBtn").click();
+        }
+
+        // Set an interval to click the button every 20 seconds
+        setInterval(autoClick, 20000);
+    </script>
+    <script>
+        document.getElementById('notificationBell').addEventListener('click', function () {
+            var dropdownModal = document.getElementById('notificationDropdown');
+
+            if (dropdownModal.style.display === "none" || dropdownModal.style.display === "") {
+                dropdownModal.style.display = "block";
+                dropdownModal.style.opacity = "1";
+            } else {
+                dropdownModal.style.opacity = "0"; // Set opacity to 0
+                
+            }
+        });
+
+
+    </script>
+    <script>
+        function closeResolveModal(modalId) {
+            $(modalId).modal('hide');
+            $('.modal-backdrop').remove();  // This line removes the backdrop
+        }
+
+        function closeNotificationModal() {
+            var dropdown = document.getElementById('notificationDropdown');
+            dropdown.style.display = 'none';
+        }
+
+        function openNotificationModal() {
+            var dropdown = document.getElementById('notificationDropdown');
+            dropdown.style.display = 'block';
+        }
+
+        document.getElementById('notificationBell').addEventListener('click', openNotificationModal);
+
+
+    </script>
+    <script>
+        $(document).ready(function () {
+            // For each modal on the page
+            $('[id^="resolveModal-"]').each(function () {
+                var modalId = $(this).attr('id');
+                $('#' + modalId).modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+            });
+        });
+    </script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+}
+}
+

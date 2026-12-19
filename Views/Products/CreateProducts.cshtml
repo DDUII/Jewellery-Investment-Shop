@@ -1,0 +1,67 @@
+﻿@model Assignment.Models.Product
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "/Views/Shared/_GeneralLayout.cshtml";
+    <link rel="stylesheet" href="~/bootstrap/css/product.css">
+
+
+}
+<div class="container">
+    
+    <div id="product-form-container" class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">Create a New Product</div>
+                    <div class="card-body">
+                        <form asp-action="CreateProducts" method="post" enctype="multipart/form-data">
+                            <div class="form-group">
+                                <label asp-for="Name" class="control-label">Product Name</label>
+                                <input asp-for="Name" class="form-control" placeholder="Enter product name" required />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Price" class="control-label">Price</label>
+                                <input asp-for="Price" class="form-control" placeholder="Enter price" required />
+                                <span asp-validation-for="Price" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Description" class="control-label">Description</label>
+                                <input asp-for="Description" class="form-control" placeholder="Enter product description" required />
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Photo" class="control-label">Upload Photo</label>
+                                <input asp-for="Photo" class="form-control-file" accept="image/*" required />
+                                <span asp-validation-for="Photo" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary">Create</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.querySelector('form').addEventListener('submit', function (event) {
+            var inputs = this.querySelectorAll('input, textarea');
+            for (var i = 0; i < inputs.length; i++) {
+                if (!inputs[i].validity.valid) {
+                    inputs[i].parentNode.classList.add('invalid');
+                } else {
+                    inputs[i].parentNode.classList.remove('invalid');
+                }
+            }
+        });
+    </script>
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

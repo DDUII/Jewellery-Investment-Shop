@@ -1,0 +1,360 @@
+﻿@model Assignment.Models.Investment
+
+@{
+	ViewData["Title"] = "Calculator";
+	Layout = "~/Views/Shared/_GeneralLayout.cshtml";
+}
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.0.0/chartjs-plugin-datalabels.min.js"></script>
+<link rel="stylesheet" href="~/bootstrap/css/UserCalculator.css">
+
+
+<style>
+	.results-card-enhanced {
+		width: 90%;
+		margin: 0 auto;
+		padding: 20px;
+		border: 0.2px solid #bbbb;
+		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+	}
+
+		.results-card-enhanced .card-title {
+			font-size: 24px;
+			margin-bottom: 20px;
+		}
+
+		.results-card-enhanced .card-text {
+			font-size: 18px;
+			margin-bottom: 15px;
+		}
+
+	.text-gold {
+		color: rgba(255, 215, 0, 1);
+	}
+
+	.text-orange {
+		color: rgba(255, 165, 0, 1);
+	}
+
+	.text-dark-orange {
+		color: rgba(255, 140, 0, 1);
+	}
+</style>
+
+<section id="pricing" class="pricing-content section-padding">
+	<div class="container">
+		<div class="section-title text-center">
+			<h1>Your Investment Plan</h1>
+			<p>Fill in the fields to calculate your investment.</p>
+		</div>
+		<div class="row text-center">
+			<div class="col-12 wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.1s" data-wow-offset="0">
+				<div class="single-pricing">
+					<div class="investment-logo">
+						<script src="https://cdn.lordicon.com/bhenfmcm.js"></script>
+						<lord-icon src="https://cdn.lordicon.com/rgyftmhc.json"
+								   trigger="loop"
+								   delay="1000"
+								   colors="primary:#000000,secondary:#ffaa17"
+								   style="width: 100px; height: 100px">
+						</lord-icon>
+					</div>
+					<hr class="form-divider">
+					<form id="myForm">
+						<div class="form-group">
+							<label for="initialDeposit">Initial deposit:</label>
+							<input id="initialDeposit" type="number" class="form-control" value="@Model.InitialDeposit">
+						</div>
+						<div class="form-group">
+							<label for="regularDeposit">Regular deposit:</label>
+							<input id="regularDeposit" type="number" class="form-control" value="@Model.RegularDeposit">
+						</div>
+						<div class="form-group">
+							<label for="years">Number of Years:</label>
+							<select id="years" style="height:110%;" class="form-control"></select>
+						</div>
+						<div class="form-group">
+							<label for="depositFrequency">Deposit frequency:</label>
+							<select id="depositFrequency" style="height:110%;" class="form-control" disabled>
+								<option value="1">Annually</option>
+								<option value="12">Monthly</option>
+								<option value="26">Fortnightly</option>
+								<option value="52">Weekly</option>
+								<option value="365">Daily</option>
+							</select>
+						</div>
+						<div class="form-group">
+							<label for="rate">Annual interest rate:</label>
+							<input id="rate" type="number" style="height:110%;" class="form-control" value="@Model.AnnualInterestRate" disabled>
+						</div>
+						<div class="button-container">
+							<button id="calculateButton" class="btn btn-primary" style="display: flex; align-items: center; justify-content: center;">
+								<lord-icon src="https://cdn.lordicon.com/qtldxoay.json"
+										   trigger="loop"
+										   delay="1000"
+										   colors="primary:#ffffff"
+										   style="cursor: pointer;"></lord-icon>
+								<span style="margin-left: 5px;">Calculate</span>
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+			<div class="col-12 wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.1s" data-wow-offset="0">
+
+				<div class="single-pricing" style="height: 100% !important;">
+					<div class="card">
+						<div class="card-body">
+							<h2>Results</h2>
+							<div class="chart-container">
+								<canvas id="chart"></canvas>
+							</div>
+							<div id="compoundInterestContainerResult" class="ms-calc-result" style="text-align:center; display: flex; align-items: center; justify-content: center; height: 100%;">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="button-container">
+				<a href="@Url.Action("UserCompareIndex", "Investments")" class="btn btn-secondary" style="margin: 3%;" id="compareButton">
+					<lord-icon src="https://cdn.lordicon.com/qeberlkz.json"
+							   trigger="loop"
+							   delay="1000"
+							   colors="primary:#ffffff"
+							   style="cursor: pointer;"></lord-icon>
+					<br>
+					<span>Compare plans</span>
+				</a>
+
+
+				<button class="btn btn-secondary" style="margin: 3%;" id="paymentButton" data-product-name="@Model.Name">
+					<lord-icon src="https://cdn.lordicon.com/jsoeastu.json"
+							   trigger="loop"
+							   delay="1000"
+							   colors="primary:#ffffff"
+							   style="cursor: pointer;"></lord-icon>
+					<br>
+					<span>Payment options</span>
+				</button>
+				<script src="https://js.stripe.com/v3/">
+				</script>
+				<script>
+					var stripe = Stripe('YOUR_STRIPE_PUBLISHABLE_KEY');
+
+					var paymentButton = document.getElementById('paymentButton');
+
+					paymentButton.addEventListener('click', function () {
+
+						let initialDeposit = parseFloat(document.getElementById("initialDeposit").value) * 100;
+
+						fetch('/Investments/CreateSession?initialDeposit=' + initialDeposit, {
+							method: 'POST',
+						})
+							.then(function (response) {
+								if (!response.ok) {
+									throw new Error("Failed to create Stripe session");
+								}
+								return response.json();
+							})
+							.then(function (session) {
+								if (!session.id) {
+									throw new Error("Session ID not found");
+								}
+								return stripe.redirectToCheckout({ sessionId: session.id });
+							})
+							.then(function (result) {
+								// If redirectToCheckout fails due to a browser or network error, display the localized error message to your customer.
+								if (result.error) {
+									alert(result.error.message);
+								}
+							})
+							.catch(function (error) {
+								console.error('Error:', error);
+								alert('An error occurred. Please try again later.');
+							});
+					});
+				</script>
+			</div>
+		</div>
+	</div>
+</section>
+<footer class="bg-white1 py-4 mt-auto">
+	<div class="container px-5">
+		<div class="row align-items-center justify-content-between flex-column flex-sm-row">
+			<div class="col-auto"><div class="small m-0">Copyright &copy; Elite Equities 2023</div></div>
+			<div class="col-auto">
+				<a class="small" href="#!">Privacy</a>
+				<span class="mx-1">&middot;</span>
+				<a class="small" href="#!">Terms</a>
+				<span class="mx-1">&middot;</span>
+				<a class="small" href="#!">Contact</a>
+			</div>
+		</div>
+	</div>
+</footer>
+
+<script>
+	var minYears = @Model.NumberOfYears;
+
+	var yearsSelect = document.getElementById('years');
+	for (var i = minYears; i <= 50; i++) {
+		var option = document.createElement('option');
+		option.value = i;
+		option.text = i;
+		yearsSelect.appendChild(option);
+	}
+
+	yearsSelect.value = minYears;
+</script>
+
+<script>
+	function calculateInvestment(initialDeposit, regularDeposit, years, rate) {
+		var totalDeposits = [initialDeposit];
+		var totalRegularDeposits = [0];
+		var totalInterest = [0];
+		var totalInvestment = [initialDeposit];
+
+		for (var i = 1; i <= years; i++) {
+			var principal = totalDeposits[i - 1] + regularDeposit;
+			var interest = (principal + totalInterest[i - 1]) * rate / 100;
+			totalDeposits.push(initialDeposit);
+			totalRegularDeposits.push(i * regularDeposit);
+			totalInterest.push(totalInterest[i - 1] + interest);
+			totalInvestment.push(totalDeposits[i] + totalInterest[i] + totalRegularDeposits[i]);
+		}
+
+		return { totalDeposits, totalRegularDeposits, totalInterest, totalInvestment };
+	}
+
+
+	var ctx = document.getElementById('chart').getContext('2d');
+	var chart = new Chart(ctx, {
+		type: 'bar',
+		data: {
+			labels: [],
+			datasets: [
+				{
+					label: 'Initial Deposit',
+					data: [],
+					borderColor: 'rgba(255, 215, 0, 1)',
+					backgroundColor: 'rgba(255, 215, 0, 0.5)',
+					stack: 'Stack 0'
+				},
+				{
+					label: 'Regular Deposits',
+					data: [],
+					borderColor: 'rgba(255, 165, 0, 1)',
+					backgroundColor: 'rgba(255, 165, 0, 0.5)',
+					stack: 'Stack 0'
+				},
+				{
+					label: 'Total Earned',
+					data: [],
+					borderColor: 'rgba(255, 140, 0, 1)',
+					backgroundColor: 'rgba(255, 140, 0, 0.5)',
+					stack: 'Stack 0'
+				}
+			]
+		},
+		options: {
+			plugins: {
+				tooltip: {
+					callbacks: {
+						title: function (tooltipItem) {
+							return `After year ${tooltipItem[0].label}:`;
+						},
+						label: function (tooltipItem) {
+							const dataset = tooltipItem.dataset;
+							const dataIndex = tooltipItem.dataIndex;
+							const label = dataset.label;
+							const value = dataset.data[dataIndex];
+							return `${label}: $${value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+						}
+					}
+				},
+				datalabels: {
+					color: 'black',
+					display: function (context) {
+						return context.datasetIndex === 2;
+					},
+					formatter: function (value, context) {
+						return '$' + value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+					},
+					anchor: 'end',
+					align: 'top'
+				}
+			},
+			scales: {
+				y: {
+					beginAtZero: true,
+					title: {
+						display: true,
+						text: 'Dollar Value ($)'
+					}
+				},
+				x: {
+					title: {
+						display: true,
+						text: 'Years'
+					}
+				}
+			}
+		}
+	});
+
+	document.querySelector('#calculateButton').addEventListener('click', function (event) {
+		event.preventDefault();
+
+		var initialDeposit = parseFloat(document.getElementById('initialDeposit').value);
+		var regularDeposit = parseFloat(document.getElementById('regularDeposit').value);
+		var years = parseInt(document.getElementById('years').value);
+		var rate = parseFloat(document.getElementById('rate').value);
+
+		var { totalDeposits, totalRegularDeposits, totalInterest, totalInvestment } = calculateInvestment(initialDeposit, regularDeposit, years, rate);
+
+		chart.data.labels = Array.from({ length: years }, (_, i) => (i + 1).toString());
+		chart.data.datasets[0].data = totalDeposits;
+		chart.data.datasets[1].data = totalRegularDeposits;
+		chart.data.datasets[2].data = totalInterest;
+
+		var resultsDiv = document.getElementById('compoundInterestContainerResult');
+		resultsDiv.innerHTML = `
+			<div class="card results-card-enhanced">
+				<div class="card-body">
+					<h4 class="card-title">Your Investment Strategy</h4>
+					<p class="card-text">
+							<i class="fas fa-coins text-gold"></i>
+						<span>Initial deposit: $${initialDeposit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+					</p>
+					<p class="card-text">
+							<i class="fas fa-wallet text-orange"></i>
+						<span>Regular deposits: $${(regularDeposit * (years - 1)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+					</p>
+					<p class="card-text">
+							<i class="fas fa-chart-line text-dark-orange"></i>
+						<span>Total earned: $${totalInterest[totalInterest.length - 1].toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+					</p>
+					<p class="card-text">
+						<i class="fas fa-piggy-bank"></i>
+						Total savings: $${totalInvestment[totalInvestment.length - 1].toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+					</p>
+				</div>
+			</div>
+		`;
+
+
+
+		document.querySelector('#compareButton').addEventListener('click', function (event) {
+		});
+
+
+
+		console.log("Initial deposit:", initialDeposit);
+
+		chart.update();
+	});
+</script>

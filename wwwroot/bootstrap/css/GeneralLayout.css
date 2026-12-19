@@ -1,0 +1,25 @@
+.btn-link {
+    color: #007bff !important;
+    font-family: 'Roboto', sans-serif;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    text-decoration: none !important;
+}
+
+.btn-link:hover {
+    color: #0056b3;
+    text-decoration: none !important;
+}
+
+.dropdown-menu {
+    background-color: #ffffff;
+}
+
+    .dropdown-menu a {
+        color: #007bff;
+    }
+
+        .dropdown-menu a:hover {
+            background-color: #cccc;
+        }
+

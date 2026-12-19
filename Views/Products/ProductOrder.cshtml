@@ -1,0 +1,211 @@
+﻿@using X.PagedList.Mvc.Core;
+@using X.PagedList;
+
+@model IPagedList<Assignment.Models.ProductOrder>
+@{
+    ViewData["Title"] = "Product Order Summary";
+    Layout = "~/Views/Shared/_GeneralLayout.cshtml";
+}
+<script>
+    <link rel="stylesheet" href = "https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" >
+        <link rel="stylesheet" href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" >
+
+</script>
+<style>
+    h1 {
+        color: #5A6268; /* dark grey */
+        font-weight: bold;
+    }
+
+    .table {
+        margin-top: 20px;
+        border: none;
+    }
+
+    th {
+        color: #495057; /* Bootstrap default color for table heading */
+        border-bottom: 2px solid #dee2e6; /* Bootstrap default color for table border */
+    }
+
+    td {
+        color: #6c757d; /* Bootstrap secondary color */
+    }
+
+    .table-responsive {
+        border: none;
+    }
+
+    .pagination > li > a, .pagination > li > span {
+        color: #5A6268;
+        background-color: #FFF;
+        border: 1px solid #dee2e6;
+    }
+
+    .pagination > li:first-child > a, .pagination > li:first-child > span {
+        margin-left: 0;
+        border-top-left-radius: 4px;
+        border-bottom-left-radius: 4px;
+    }
+
+    .pagination > li:last-child > a, .pagination > li:last-child > span {
+        border-top-right-radius: 4px;
+        border-bottom-right-radius: 4px;
+    }
+
+    .pagination > li > a:hover, .pagination > li > span:hover, .pagination > li > a:focus, .pagination > li > span:focus {
+        color: #5A6268;
+        background-color: #eee;
+        border-color: #dee2e6;
+    }
+
+    .pagination > .active > a, .pagination > .active > span, .pagination > .active > a:hover, .pagination > .active > span:hover, .pagination > .active > a:focus, .pagination > .active > span:focus {
+        z-index: 3;
+        color: #fff;
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+    .pagination > .disabled > a, .pagination > .disabled > span, .pagination > .disabled > a:hover, .pagination > .disabled > span:hover, .pagination > .disabled > a:focus, .pagination > .disabled > span:focus {
+        color: #868e96;
+        background-color: #fff;
+        border-color: #dee2e6;
+    }
+
+    .pagination > li {
+        margin-right: 10px; /* Change this value to increase/decrease spacing between buttons */
+    }
+
+        .pagination > li > a, .pagination > li > span {
+            color: #5A6268;
+            background-color: #FFF;
+            border: 1px solid #dee2e6;
+            padding: 10px 20px; /* Change these values to increase/decrease button size */
+            font-size: 18px; /* Change this value to increase/decrease font size */
+        }
+
+
+    .modal.show .modal-dialog{
+        height: 1000px;
+        margin-top: 200px;
+    }
+</style>
+<div class="container mt-4">
+    <h1 class="text-center">Orders History</h1>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="thead-light">
+                <tr>
+                    <th>OrderDate</th>
+                    <th>Email</th>
+                    <th>Product Name</th>
+                    <th>Quantity</th>
+                    <th>SubTotal</th>
+                    <th>Review Status</th>
+                </tr>
+            </thead>
+            <tbody id="myTable">
+                @foreach (var item in Model)
+                {
+                    if (Context.Session.GetString("UserEmail") == item.Email)
+                    {
+                        <tr>
+                            <td>@item.OrderDateTime</td>
+                            <td>@item.Email</td>
+                            <td>@item.ProdName</td>
+                            <td>@item.Quantity</td>
+                            <td>$@item.Total_Price</td>
+                            <td>
+                                @if (item.ReviewSubmitted == "False")
+                                {
+                                    <button class="btn btn-success" data-toggle="modal" data-target="#reviewModal-@item.OrderID">Give Review</button>
+                                    <!-- Review Modal -->
+                                    <form asp-action="ProductOrder" method="post" enctype="multipart/form-data">
+                                        <div class="modal fade" id="reviewModal-@item.OrderID" tabindex="-1" role="dialog" aria-labelledby="reviewModalLabel-@item.OrderID" aria-hidden="true">
+                                            <div class="modal-dialog" role="document">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title" id="reviewModalLabel-@item.OrderID">Submit Review</h5>
+                                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                            <span aria-hidden="true">&times;</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <!-- Review form -->
+                                                        <input type="hidden" name="OrderId" value="@item.OrderID" />
+                                                        <label for="starRating">Star Rating:</label>
+
+                                                        <div id="starRating" class="star-rating">
+                                                            <span class="far fa-star" data-rating="1"></span>
+                                                            <span class="far fa-star" data-rating="2"></span>
+                                                            <span class="far fa-star" data-rating="3"></span>
+                                                            <span class="far fa-star" data-rating="4"></span>
+                                                            <span class="far fa-star" data-rating="5"></span>
+                                                            <input type="hidden" name="starRating" class="rating-value" value="0">
+                                                        </div>
+
+
+                                                        <br />
+
+                                                    <textarea class="form-control" name="Review" placeholder="Write your review here..." required oninvalid="this.setCustomValidity('Please enter your review.')" oninput="this.setCustomValidity('')">
+
+                                                    </textarea>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                                        <button type="submit" class="btn btn-primary">Submit Review</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <button type="submit" class="btn btn-primary" disabled style="background-color: grey; border-color: grey">Review Submitted</button>
+
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+
+            </tbody>
+        </table>
+        <div>
+            @Html.PagedListPager(Model, page => Url.Action("ProductOrder", new { page }))
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var stars = document.querySelectorAll('#starRating .fa-star');
+
+        stars.forEach(function (star) {
+            star.addEventListener('click', function () {
+                var rating = parseInt(this.getAttribute('data-rating'));
+                setRating(rating);
+            });
+        });
+
+        function setRating(rating) {
+            stars.forEach(function (star, index) {
+                if (index < rating) {
+                    star.classList.remove('far');
+                    star.classList.add('fas'); // fas class is for solid stars
+                } else {
+                    star.classList.remove('fas');
+                    star.classList.add('far'); // far class is for empty stars
+                }
+            });
+
+            document.querySelector('.rating-value').value = rating;
+        }
+    });
+
+
+</script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+

@@ -1,0 +1,76 @@
+﻿@model IEnumerable<Assignment.Models.Investment>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_GeneralLayout.cshtml";
+}
+
+<style>
+    .card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .card-body {
+        flex-grow: 1;
+    }
+
+    .card-text {
+        display: -webkit-box;
+        -webkit-line-clamp: 10; /* Number of lines to show */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+</style>
+
+<div class="container">
+    <h1 class="text-center my-4">Index</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="border rounded shadow p-4 bg-white">
+                <div class="text-center my-4">
+                    <a asp-action="Create" class="btn btn-primary w-100">Create New</a>
+                </div>
+
+                <div class="row">
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-md-4 mb-4">
+                            <div class="card border rounded shadow">
+                                @*<img src="@item.ImagePath" class="card-img-top" alt="Investment Image">*@
+                                <div class="card-body">
+                                    <h5 class="card-title">@Html.DisplayFor(modelItem => item.Name)</h5>
+                                    <p class="card-text">
+                                        <strong>Investment Type:</strong> @Html.DisplayFor(modelItem => item.InvestmentType)<br />
+                                        <strong>Initial Deposit:</strong> @Html.DisplayFor(modelItem => item.InitialDeposit)<br />
+                                        <strong>Regular Deposit:</strong> @Html.DisplayFor(modelItem => item.RegularDeposit)<br />
+                                        <strong>Deposit Frequency:</strong> @Html.DisplayFor(modelItem => item.DepositFrequency)<br />
+                                        <strong>Compound Frequency:</strong> @Html.DisplayFor(modelItem => item.CompoundFrequency)<br />
+                                        <strong>Number Of Years:</strong> @Html.DisplayFor(modelItem => item.NumberOfYears)<br />
+                                        <strong>Annual Interest Rate:</strong> @Html.DisplayFor(modelItem => item.AnnualInterestRate)<br />
+                                        <strong>Description:</strong> <span class="truncate-text">@Html.DisplayFor(modelItem => item.Description)</span><br />
+                                        <strong>Start Date:</strong> @Html.DisplayFor(modelItem => item.StartDate)<br />
+                                    </p>
+                                    <div class="text-center">
+                                        <div class="btn-group">
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-primary btn-sm">Edit</a>
+                                        </div>
+                                        <div class="btn-group">
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Details</a>
+                                        </div>
+                                        <div class="btn-group">
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

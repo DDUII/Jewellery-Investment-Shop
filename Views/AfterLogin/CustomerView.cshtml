@@ -1,0 +1,138 @@
+﻿@{
+    ViewData["Title"] = "Jewellery";
+    Layout = "/Views/Shared/_GeneralLayout.cshtml";
+}
+}
+
+@model List<Assignment.Models.AllPawn>
+
+<div class="container">
+    <div class="row">
+        <div class="col" style="text-align:center;font-family:initial;">
+            <h3>Customer Pawn Record List</h3>
+        </div>
+    </div>
+</div>
+
+@if (Model != null && Model.Count > 0)
+{
+    <div class="table-responsive" style="margin-top:5%;margin-left:5%;margin-right:5%;">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Pawn ID</th>
+                    <th scope="col">Item Name</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Status</th>
+                    <th scope="auto">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="align-middle">
+                            <p class="mb-0" style="font-weight: 500;">@item.PawnId</p>
+                        </td>
+                        <td class="align-middle">
+                            <p class="mb-0" style="font-weight: 500;">@item.ItemName</p>
+                        </td>
+                        <td class="align-middle">
+                            <p class="mb-0" style="font-weight: 500;">@item.Category</p>
+                        </td>
+                        <td class="align-middle">
+                            <p class="mb-0" style="font-weight: 500;">@item.Status</p>
+                        </td>
+                        <td class="align-middle">
+                            @if (item.Status == "Rejected" || item.Status == "Cancelled")
+                            {
+                                <a href="@Url.Action("Details", "AfterLogin", new { id = item.PawnId , category = item.Category })"><i class="fas fa-info" style="color: #000000;margin:3%"></i></a>
+                                <a href="#"><i class="fa-solid fa-flag" style="color: #000000;margin:3%"></i></a>
+                            }
+                            else if (item.Status == "Elite Equities Offered")
+                            {
+                                <a href="@Url.Action("Details", "AfterLogin", new { id = item.PawnId , category = item.Category })"><i class="fas fa-info" style="color: #000000;margin:3%"></i></a>
+                                <a href="@Url.Action("AcceptOffer", "AfterLogin", new { id = item.PawnId })"><i class="fas fa-receipt" style="color: #000000;margin:3%"></i></a>
+                            }
+                            else if (item.Status == "Loan Sanctioned" || item.Status == "Repaid")
+                            {
+                                <a href="@Url.Action("Details", "AfterLogin", new { id = item.PawnId , category = item.Category })"><i class="fas fa-info" style="color: #000000;margin:3%"></i></a>
+                                <a href="@Url.Action("Repayment", "AfterLogin", new { id = item.PawnId })"><i class="fas fa-money-bill-wave-alt" style="color: #000000;margin:3%"></i></a>
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("Details", "AfterLogin", new { id = item.PawnId , category = item.Category })"><i class="fas fa-info" style="color: #000000;margin:3%"></i></a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mx-auto mt-5">
+                <div class="payment">
+                    <div class="content">
+                        <p>
+                            You do not have any Pawn Records!
+                        </p>
+                    </div>
+                    <style>
+                        .payment {
+                            height: 280px;
+                            background: #fff;
+                        }
+
+                        .payment_header {
+                            padding: 20px;
+                            border-radius: 20px 20px 0px 0px;
+                        }
+
+                        .check {
+                            margin: 0px auto;
+                            width: 50px;
+                            height: 50px;
+                            border-radius: 100%;
+                            background: #fff;
+                            text-align: center;
+                        }
+
+                            .check i {
+                                vertical-align: middle;
+                                line-height: 50px;
+                                font-size: 30px;
+                            }
+
+                        .content {
+                            text-align: center;
+                        }
+
+                            .content h1 {
+                                font-size: 25px;
+                                padding-top: 25px;
+                            }
+
+                        .aw {
+                            width: 200px;
+                            height: 35px;
+                            color: #fff;
+                            border-radius: 30px;
+                            padding: 5px 10px;
+                            background: #000000;
+                            transition: all ease-in-out 0.3s;
+                        }
+
+                        .aw {
+                            text-decoration: none;
+                            background: #000;
+                        }
+                    </style>
+                </div>
+            </div>
+        </div>
+    </div>
+}

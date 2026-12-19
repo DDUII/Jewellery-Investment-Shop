@@ -1,0 +1,163 @@
+﻿@*@page
+@model AdminLoginModel
+
+@{
+    ViewData["Title"] = "Admin Log in";
+    Layout = "~/Areas/Identity/Pages/_AuthLayout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-10">
+        <section>
+            <form id="account" method="post">
+                <h2>Welcome back, Admin!</h2>
+                <hr />
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Admin_Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                    <label asp-for="Input.Admin_Email" class="form-label">Email</label>
+                    <span asp-validation-for="Input.Admin_Email" class="text-danger"></span>
+                </div>
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Admin_Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
+                    <label asp-for="Input.Admin_Password" class="form-label">Password</label>
+                    <span asp-validation-for="Input.Admin_Password" class="text-danger"></span>
+                </div>
+                <div>
+                    <button id="admin-login-submit" type="submit" class="w-100 btn btn-lg btn-primary">Log in as Admin</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+*@
+
+
+
+@page
+@model AdminLoginModel
+@{
+	ViewData["Title"] = "Admin Log in";
+	
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Login</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!--===============================================================================================-->
+	<link rel="icon" type="image/png" href="~/bootstrap/images/icons/favicon.ico" />
+	<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="~/bootstrap/vendor/bootstrap/css/bootstrap.min.css">
+	<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="~/bootstrap/fonts/font-awesome-4.7.0/css/font-awesome.min.css">
+	<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="~/bootstrap/vendor/animate/animate.css">
+	<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="~/bootstrap/vendor/css-hamburgers/hamburgers.min.css">
+	<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="~/bootstrap/vendor/select2/select2.min.css">
+	<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="~/bootstrap/css/util.css">
+	<link rel="stylesheet" type="text/css" href="~/bootstrap/css/main.css">
+	<!--===============================================================================================-->
+</head>
+<body>
+
+	<div class="limiter">
+		<div class="container-login100">
+			<div class="wrap-login100" style="padding-top: 70px; padding-bottom: 70px !important;">
+				<script src="https://cdn.lordicon.com/bhenfmcm.js"></script>
+				<lord-icon src="https://cdn.lordicon.com/gqqykmqo.json"
+						   trigger="loop"
+						   delay="100"
+						   colors="outline:#121331,primary:#646e78,secondary:#ad6836,tertiary:#4faef9,quaternary:#f3c3ba"
+						   stroke="100"
+						   style="width:350px;height:350px">
+				</lord-icon>
+
+				<form class="login100-form validate-form" id="account" method="post">
+					<span class="login100-form-title">
+						Admin Login
+					</span>
+					
+
+					<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+					<div class="wrap-input100 validate-input" data-validate="Valid email is required: your-email@example.com">
+						@*<input asp-for="Input.Admin_Email" class="input100" type="text" name="email" placeholder="Email">*@
+						<input asp-for="Input.Admin_Email" class="input100" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+
+						<span class="focus-input100"></span>
+						<span class="symbol-input100">
+							<i class="fa fa-envelope" aria-hidden="true"></i>
+						</span>
+					</div>
+
+					<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+					<div class="wrap-input100 validate-input" data-validate="Password is required">
+						@*<input asp-for="Input.Admin_Password" class="input100" type="password" name="password" placeholder="password" />*@
+						<input asp-for="Input.Admin_Password" class="input100" autocomplete="username" aria-required="true" placeholder="password" />
+						<span class="focus-input100"></span>
+						<span class="symbol-input100">
+							<i class="fa fa-lock" aria-hidden="true"></i>
+						</span>
+
+					</div>
+
+					<div class="container-login100-form-btn">
+						<button class="login100-form-btn" id="login-submit" type="submit">
+							Admin Login
+						</button>
+						
+					</div>
+
+					<div class="text-center p-t-12">
+						<span class="txt1">							
+						</span>
+						<a asp-page="/Account/Login">Back</a> <br />
+						
+					</div>
+
+					
+					
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<!--===============================================================================================-->
+	<script src="~/bootstrap/vendor/jquery/jquery-3.2.1.min.js"></script>
+	<!--===============================================================================================-->
+	<script src="~/bootstrap/vendor/bootstrap/js/popper.js"></script>
+	<script src="~/bootstrap/vendor/bootstrap/js/bootstrap.min.js"></script>
+	<!--===============================================================================================-->
+	<script src="~/bootstrap/vendor/select2/select2.min.js"></script>
+	<!--===============================================================================================-->
+	<script src="~/bootstrap/vendor/tilt/tilt.jquery.min.js"></script>
+	<script>
+		$('.js-tilt').tilt({
+			scale: 1.1
+		})
+	</script>
+	<!--===============================================================================================-->
+	<script src="~/js/main.js"></script>
+	<script>
+		function togglePasswordVisibility(element) {
+			var input = element.parentNode.querySelector('input');
+			if (input.type === "password") {
+				input.type = "text";
+				element.innerHTML = '<i class="fa fa-eye-slash"></i>';
+			} else {
+				input.type = "password";
+				element.innerHTML = '<i class="fa fa-eye"></i>';
+			}
+		}
+	</script>
+
+</body>
+</html>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

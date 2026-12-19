@@ -1,0 +1,105 @@
+﻿@model Assignment.Models.Investment
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <h1 class="text-center my-4">Edit</h1>
+    <h4 class="text-center my-2">Investment</h4>
+
+    <hr />
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="border rounded shadow p-4 bg-white">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="Id" />
+                    <div class="form-group">
+                        <label asp-for="InvestmentType" class="control-label"></label>
+                        <input asp-for="InvestmentType" class="form-control" />
+                        <span asp-validation-for="InvestmentType" class="text-danger"></span>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <label asp-for="Name" class="control-label"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <label asp-for="InitialDeposit" class="control-label"></label>
+                        <input asp-for="InitialDeposit" class="form-control" />
+                        <span asp-validation-for="InitialDeposit" class="text-danger"></span>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <label asp-for="RegularDeposit" class="control-label"></label>
+                        <input asp-for="RegularDeposit" class="form-control" />
+                        <span asp-validation-for="RegularDeposit" class="text-danger"></span>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <label asp-for="DepositFrequency" class="control-label"></label>
+                        <select asp-for="DepositFrequency" class="form-control">
+                            <option value="Monthly">Monthly</option>
+                            <option value="Quarterly">Quarterly</option>
+                            <option value="Annually">Annually</option>
+                        </select>
+                        <span asp-validation-for="DepositFrequency" class="text-danger"></span>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <label asp-for="CompoundFrequency" class="control-label"></label>
+                        <select asp-for="CompoundFrequency" class="form-control">
+                            <option value="Monthly">Monthly</option>
+                            <option value="Quarterly">Quarterly</option>
+                            <option value="SemiAnnually">Semi-Annually</option>
+                            <option value="Annually">Annually</option>
+                        </select>
+                        <span asp-validation-for="CompoundFrequency" class="text-danger"></span>
+                    </div>
+
+                    <br />
+                    <div class="form-group">
+                        <label asp-for="NumberOfYears" class="control-label"></label>
+                        <input asp-for="NumberOfYears" class="form-control" />
+                        <span asp-validation-for="NumberOfYears" class="text-danger"></span>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <label asp-for="AnnualInterestRate" class="control-label"></label>
+                        <input asp-for="AnnualInterestRate" class="form-control" />
+                        <span asp-validation-for="AnnualInterestRate" class="text-danger"></span>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <label asp-for="Description" class="control-label"></label>
+                        <input asp-for="Description" class="form-control" />
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <label asp-for="StartDate" class="control-label"></label>
+                        <input asp-for="StartDate" class="form-control" />
+                        <span asp-validation-for="StartDate" class="text-danger"></span>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <input type="submit" value="Save" class="btn btn-primary w-100" />
+                    </div>
+                </form>
+                <div class="text-center my-4">
+                    <a asp-action="Index" class="btn btn-secondary w-100">Back to List</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

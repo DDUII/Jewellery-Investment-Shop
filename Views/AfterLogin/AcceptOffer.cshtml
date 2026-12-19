@@ -1,0 +1,35 @@
+﻿
+@{
+    ViewData["Title"] = "AcceptOffer";
+    Layout = "~/Views/Shared/_GeneralLayout.cshtml";
+}
+
+@model Assignment.Models.AllPawn
+
+<section class="position-relative py-4 py-xl-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-md-8 col-xl-6 text-center mx-auto">
+                <p class="w-lg-50"></p>
+            </div>
+        </div>
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-6 col-xl-4">
+                <div class="card mb-5">
+                    <div class="card-body d-flex flex-column align-items-center">
+                        <h2 style="font-family: initial;">Pawn Offer Acceptance</h2>
+                        <div class="mb-3" style="font-family: initial;">Offer Amount: @Model.OfferAmount</div>
+                        <div class="mb-3" style="font-family: initial;">Interest Rate: @Model.InterestRate</div>
+                        <div class="mb-3" style="font-family: initial;">Duration Month: @Model.DurationMonth</div>
+                        <h3 style="font-family: initial;">Accept or Decline Offer:</h3>
+                        <form action="@Url.Action("AcceptOffer", "AfterLogin", new { id = Model.PawnId })" method="post">
+                            <button type="submit" name="decision" value="Accept" class="btn btn-primary">Accept</button>
+                            <button type="submit" name="decision" value="Decline" class="btn btn-danger">Decline</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

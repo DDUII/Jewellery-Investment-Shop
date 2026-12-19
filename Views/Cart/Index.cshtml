@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_GeneralLayout.cshtml";
+}
+
+<div class="container">
+    <h1 class="my-4">Your Cart</h1>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="bg-light">
+                <tr>
+                    <th>Product Image</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>SubTotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in ViewBag.cart)
+                {
+                    <tr>
+                        <td>
+                            <img src="@Url.Content("~/Images/" + item.Product.Image)" class="img-fluid" style="width: 50px; height: 50px;" />
+                        </td>
+                        <td>@item.Product.Name</td>
+                        <td>$@item.Product.Price</td>
+                        <td>@item.Quantity</td>
+                        <td>$@(item.Product.Price * item.Quantity)</td>
+                        <td>
+                            <!-- New cell -->
+                            <a href="@Url.Action("Remove", "Cart", new { id = item.Product.ID })" class="btn btn-danger">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+                <tr>
+                    <td colspan="5" class="text-end fw-bold">Shipping Fee</td>
+                    <td>$@ViewBag.shippingFee</td>
+                </tr>
+                <tr>
+                    <td colspan="5" class="text-end fw-bold">Discount</td>
+                    <td>@(ViewBag.discount == 0 ? "No discount" : $"Discount of {ViewBag.discount * 100}%")</td>
+                </tr>
+                <tr class="table-success">
+                    <td colspan="5" class="text-end fw-bold">Total Price</td>
+                    <td>$@ViewBag.totalWithShipping</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <a href="@Url.Action("UserView", "Products")" class="btn btn-primary">Continue Shopping</a>
+        <a href="@Url.Action("Index", "Checkout")" class="btn btn-success">Checkout</a>
+    </div>
+</div>

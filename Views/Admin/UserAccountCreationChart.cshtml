@@ -1,0 +1,76 @@
+﻿@model IEnumerable<Assignment.Models.UserCreationDateModel>
+
+<!-- Include Bootstrap and Chart.js -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container mt-5">
+    <h3 class="text-center mb-4" id="chartTitle">
+        @if (ViewBag.Range == "monthly")
+        {
+            @:Monthly Results for Number of Users Created for @ViewBag.Year
+        }
+        else
+        {
+            @:Yearly Results for Number of Users Created for @ViewBag.Year
+        }
+    </h3>
+    <div class="d-flex justify-content-center mb-4">
+        <select id="yearDropdown" class="form-control mx-2">
+            <option value="2022">2022</option>
+            <option value="2023">2023</option>
+            <!-- ... Add more years as needed ... -->
+        </select>
+        <select id="rangeDropdown" class="form-control mx-2">
+            <option value="yearly">Yearly</option>
+            <option value="monthly">Monthly</option>
+        </select>
+        <button class="btn btn-primary mx-2" onclick="loadData()">Search</button>
+    </div>
+    <div class="chart-container">
+        <canvas id="userChart"></canvas>
+    </div>
+    <p class="text-center mt-4">Total Users Created: @Model.Sum(m => m.Count)</p>
+</div>
+
+<script>
+    function loadData() {
+        const year = document.getElementById('yearDropdown').value;
+        const range = document.getElementById('rangeDropdown').value;
+
+        let titleText;
+        if (range === "yearly") {
+            titleText = `Yearly Results for Number of Users Created in ${year}`;
+        } else if (range === "monthly") {
+            titleText = `Monthly Results for Number of Users Created in ${year}`;
+        }
+
+        document.getElementById('chartTitle').innerText = titleText;
+        window.location.href = `/Admin/UserAccountCreationChart?range=${range}&year=${year}`;
+    }
+
+    var ctx = document.getElementById('userChart').getContext('2d');
+    var chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: @Html.Raw(Json.Serialize(Model.OrderBy(m => m.Date).Select(m => m.Date.ToShortDateString()))),
+            datasets: [{
+                label: 'Number of Users',
+                data: @Html.Raw(Json.Serialize(Model.OrderBy(m => m.Date).Select(m => m.Count))),
+                borderColor: 'rgba(75, 192, 192, 1)',
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                fill: false
+            }]
+        },
+        options: {
+            scales: {
+                xAxes: [{
+                    type: 'time',
+                    time: {
+                        unit: 'day'
+                    }
+                }]
+            }
+        }
+    });
+</script>

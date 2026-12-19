@@ -1,0 +1,90 @@
+﻿@{
+    ViewData["Title"] = "Pay";
+    Layout = "~/Views/Shared/_GeneralLayout.cshtml";
+}
+
+<section class="position-relative py-4 py-xl-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-md-8 col-xl-6 text-center mx-auto">
+                <p class="w-lg-50"></p>
+            </div>
+        </div>
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-6 col-xl-4">
+                <div class="card mb-5">
+                    <div class="card-body d-flex flex-column align-items-center">
+                        <h2 style="font-family: initial;">Amount to be paid</h2>
+                        <div class="mb-3">
+                            <input id="amtTbP" class="form-control" placeholder="Amount($)" name="amtTbP" />
+                            <input type="hidden" id="pawnId" value="@ViewBag.PawnId" />
+                        </div>
+                        <div class="mb-3">
+                            <button id="btnSubmit" type="button" class="btn btn-primary d-block w-100" style="background-color: var(--bs-black); font-family: initial;">Pay</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section scripts {
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Function to handle the payment process
+            const handlePayment = async () => {
+                const amountToBePaid = parseFloat(document.getElementById("amtTbP").value);
+                const remainingAmount = parseFloat("@ViewBag.RemainingAmount");
+                const pawnId = "@ViewBag.PawnId";
+
+                if (isNaN(amountToBePaid) || amountToBePaid <= 0) {
+                    alert("Please enter a valid amount.");
+                    return;
+                }
+
+                if (amountToBePaid > remainingAmount) {
+                    alert("The amount to be paid cannot be more than the remaining amount.");
+                    return;
+                }
+
+                try {
+                    const response = await fetch('/AfterLogin/CreateCheckoutSession', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            amount: amountToBePaid,
+                            pawnId: pawnId
+                        })
+                    });
+
+                    const session = await response.json();
+
+                    const stripe = Stripe('YOUR_STRIPE_PUBLISHABLE_KEY');
+
+                    // Redirect the user to the Stripe Checkout page
+                    const result = await stripe.redirectToCheckout({
+                        sessionId: session.id
+                    });
+
+                    if (result.error) {
+                        alert(result.error.message);
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('An error occurred. Please try again later.' + amountToBePaid);
+                }
+            };
+
+            const btnSubmit = document.getElementById("btnSubmit");
+            if (btnSubmit) {
+                btnSubmit.addEventListener("click", handlePayment);
+            }
+        });
+    </script>
+}
+
+

@@ -1,0 +1,55 @@
+﻿@model Assignment.Models.AllPawn
+
+@{
+    ViewData["Title"] = "Offer Portal";
+    Layout = "/Views/Shared/_GeneralLayout.cshtml";
+
+}
+
+<section class="position-relative py-4 py-xl-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-md-8 col-xl-6 text-center mx-auto">
+                <p class="w-lg-50"></p>
+            </div>
+        </div>
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-6 col-xl-4">
+                <div class="card mb-5">
+                    <div div class="card-body d-flex flex-column align-items-center">
+                        <h2 style="font-family: initial;">Offer Value Pawn</h2>
+                        <form asp-controller="PawnAdmin" asp-action="OfferProcess" method="post" enctype="multipart/form-data">
+                            <input type="hidden" name="pawnId" value="@Model.PawnId" />
+                            <h4 style="font-family: initial;">Pawn ID: @Model.PawnId</h4>
+                            <h4 style="font-family: initial;">Category: @Model.Category</h4>
+                            <div class="mb-3">
+                                <input id="offerAmount" class="form-control" placeholder="Offer Amount($)" name="offerAmount" value="@Model.OfferAmount" />
+                            </div>
+                            <div class="mb-3">
+                                <input id="interestRate" class="form-control" placeholder="Interest Rate(%)" name="interestRate" value="@Model.InterestRate" />
+                            </div>
+                            <div class="mb-3">
+                                <input id="duration" class="form-control" placeholder="Duration(Months)" name="durationMonth" value="@Model.DurationMonth" />
+                            </div>
+                            <div class="mb-3">
+                                <button id="btnSubmit" type="submit" class="btn btn-primary d-block w-100" style="background-color: var(--bs-black); font-family: initial;">Offer</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    var durationInput = document.getElementById('duration');
+    durationInput.addEventListener('input', function () {
+        var duration = parseInt(durationInput.value);
+        if (duration < 1 || duration > 6) {
+            durationInput.setCustomValidity('Please enter a value between 1 and 6.');
+        } else {
+            durationInput.setCustomValidity('');
+        }
+    });
+</script>

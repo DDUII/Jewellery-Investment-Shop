@@ -1,0 +1,162 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Login</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!--===============================================================================================-->
+	<link rel="icon" type="image/png" href="~/bootstrap/images/icons/favicon.ico" />
+	<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="~/bootstrap/vendor/bootstrap/css/bootstrap.min.css">
+	<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="~/bootstrap/fonts/font-awesome-4.7.0/css/font-awesome.min.css">
+	<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="~/bootstrap/vendor/animate/animate.css">
+	<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="~/bootstrap/vendor/css-hamburgers/hamburgers.min.css">
+	<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="~/bootstrap/vendor/select2/select2.min.css">
+	<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="~/bootstrap/css/util.css">
+	<link rel="stylesheet" type="text/css" href="~/bootstrap/css/main.css">
+	<!--===============================================================================================-->
+</head>
+<body>
+
+	<div class="limiter">
+		<div class="container-login100">
+			<div class="wrap-login100" style="padding-top: 70px; padding-bottom: 70px !important;">
+				<script src="https://cdn.lordicon.com/bhenfmcm.js"></script>
+				<lord-icon src="https://cdn.lordicon.com/twmtvaff.json"
+						   trigger="loop"
+						   colors="primary:#4be1ec,secondary:#cb5eee"
+						   state="loop"
+						   style="width:410px;height:410px; padding-top:50px;">
+				</lord-icon>
+			
+
+				<form class="login100-form validate-form" id="account" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+					<span class="login100-form-title">
+						Sign Up As Member
+					</span>
+
+
+					<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+					<div class="wrap-input100 validate-input" data-validate="Valid email is required: Please Key in A Valid Name">
+						<input asp-for="Input.FirstName" class="input100" type="text" name="FirstName" placeholder="FirstName">
+
+						<span class="focus-input100"></span>
+						<span class="symbol-input100">
+							<i class="fa fa-user" aria-hidden="true"></i>
+						</span>
+
+					</div>
+
+					<div class="wrap-input100" data-validate="Please Key in A Last Name (Optional)">
+						<input asp-for="Input.LastName" class="input100" type="text" name="LastName" placeholder="LastName (Optional)">
+
+						<span class="focus-input100"></span>
+						<span class="symbol-input100">
+							<i class="fa fa-user" aria-hidden="true"></i>
+						</span>
+					</div>
+
+					<div class="wrap-input100 validate-input" data-validate="Valid email is required: your-email@example.com">
+						<input asp-for="Input.Email" class="input100" type="text" name="email" placeholder="Email">
+
+						<span class="focus-input100"></span>
+						<span class="symbol-input100">
+							<i class="fa fa-envelope" aria-hidden="true"></i>
+						</span>
+					</div>
+					<div class="wrap-input100 validate-input" data-validate="Password is required">						
+						<input asp-for="Input.Password" class="input100" type="text" name="Password" placeholder="Password">
+
+						<span class="focus-input100"></span>
+						<span class="symbol-input100">
+							<i class="fa fa-lock" aria-hidden="true"></i>
+						</span>
+					</div>
+
+					<div class="wrap-input100 validate-input" data-validate="Password is required">
+						<input asp-for="Input.ConfirmPassword" class="input100" type="text" name="ConfirmPassword" placeholder="ConfirmPassword">
+
+						<span class="focus-input100"></span>
+						<span class="symbol-input100">
+							<i class="fa fa-lock" aria-hidden="true"></i>
+						</span>
+					</div>
+
+
+
+					<div class="container-login100-form-btn">
+						<button class="login100-form-btn" id="submit" type="submit">
+							Sign Up
+						</button>
+
+					</div>
+
+					<div class="text-center p-t-12">
+						<span class="txt1">
+							
+						</span>
+						<a asp-page="/Account/Login">
+							Back
+
+						</a>
+					</div>
+
+				</form>
+			</div>
+		</div>
+	</div>
+
+
+
+
+	<!--===============================================================================================-->
+	<script src="~/bootstrap/vendor/jquery/jquery-3.2.1.min.js"></script>
+	<!--===============================================================================================-->
+	<script src="~/bootstrap/vendor/bootstrap/js/popper.js"></script>
+	<script src="~/bootstrap/vendor/bootstrap/js/bootstrap.min.js"></script>
+	<!--===============================================================================================-->
+	<script src="~/bootstrap/vendor/select2/select2.min.js"></script>
+	<!--===============================================================================================-->
+	<script src="~/bootstrap/vendor/tilt/tilt.jquery.min.js"></script>
+	<script>
+		$('.js-tilt').tilt({
+			scale: 1.1
+		})
+	</script>
+	<!--===============================================================================================-->
+	<script src="~/js/main.js"></script>
+	<script>
+		function togglePasswordVisibility(element) {
+			var input = element.parentNode.querySelector('input');
+			if (input.type === "password") {
+				input.type = "text";
+				element.innerHTML = '<i class="fa fa-eye-slash"></i>';
+			} else {
+				input.type = "password";
+				element.innerHTML = '<i class="fa fa-eye"></i>';
+			}
+		}
+	</script>
+
+</body>
+</html>
+
+
+
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

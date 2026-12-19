@@ -1,0 +1,76 @@
+﻿
+@{
+    ViewData["Title"] = "Details Jewellery";
+    Layout = "/Views/Shared/_GeneralLayout.cshtml";
+
+}
+
+@model Assignment.Models.JewelleryPawn
+
+
+<div class="container">
+    <div class="row">
+        <div class="col" style="text-align:center;font-family:initial;">
+            <h3>Details of Pawn ID: @Model.PawnId </h3>
+        </div>
+    </div>
+</div>
+<div class="table-responsive" style="margin-top:5%;margin-left:5%;margin-right:5%;">
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Label</th>
+                <th scope="col">Data</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row" style="font-family:initial">Category</th>
+                <td style="font-family:initial">@Model.Category</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Jewellery Type:</th>
+                <td style="font-family:initial">@Model.JewelleryType</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Item Brand:</th>
+                <td style="font-family:initial">@Model.ItemBrand</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Gold Type:</th>
+                <td style="font-family:initial">@Model.GoldType</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Weight:</th>
+                <td style="font-family:initial">@Model.Weight gram</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Condition:</th>
+                <td style="font-family:initial">@Model.Condition</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Description:</th>
+                <td style="font-family:initial">@Model.ItemDescription</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Authenticity Card</th>
+                <td style="font-family:initial">@Model.HaveAuthenticityCard</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Certificate</th>
+                <td style="font-family:initial">@Model.HaveCertificate</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Jewellery Box:</th>
+                <td style="font-family:initial">@Model.HaveJewelleryBox</td>
+            </tr>
+            <tr>
+                <th scope="row" style="font-family:initial">Receipt</th>
+                <td style="font-family:initial">@Model.HaveReceipt</td>
+            </tr>
+        </tbody>
+    </table>
+    <h4 style="font:initial;font-size:large;">Picture of Item:</h4>
+    <img src="@Model.ItemImage" style="width:25%;" />
+</div>
+

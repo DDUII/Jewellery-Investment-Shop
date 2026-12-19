@@ -1,0 +1,44 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<style>
+
+
+    .success-icon {
+        font-size: 48px;
+        color: #4caf50;
+        margin-bottom: 10px;
+    }
+
+    .button-container {
+        margin-top: 20px;
+    }
+
+    .back-button {
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+</style>
+<body>
+    <div class="container">
+        <div class="success-icon">&#10004;</div>
+        <h1>Payment Successful</h1>
+        <p>Your payment has been successfully processed.</p>
+        <div class="button-container">
+            <button class="back-button" onclick="goBack()">Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.location.href = "/";  // Redirect to the home page
+        }
+    </script>
+    </body>

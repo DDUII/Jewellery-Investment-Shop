@@ -1,0 +1,121 @@
+﻿@using X.PagedList.Mvc.Core;
+@using X.PagedList;
+
+@model IPagedList<Assignment.Models.ProductOrder>
+@{
+    ViewData["Title"] = "Product Order Summary";
+    Layout = "/Views/Shared/_GeneralLayout.cshtml";
+}
+
+
+<div class="container mt-4">
+    <h1 class="text-center">Product Orders</h1>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="thead-light">
+                <tr>
+                    <th>OrderID</th>
+                    <th>Email</th>
+                    <th>Product Name</th>
+                    <th>Quantity</th>
+                    <th>SubTotal</th>
+                    <th>Status of Payment</th>
+                    <th>OrderDate</th>
+                </tr>
+            </thead>
+            <tbody id="myTable">
+                @foreach (var item in Model)
+                {
+                    
+                        <tr>
+                            <td>@item.OrderID</td>
+                            <td>@item.Email</td>
+                            <td>@item.ProdName</td>
+                            <td>@item.Quantity</td>
+                            <td>$@item.Total_Price</td>
+                            <td>@item.Status</td>
+                            <td>@item.OrderDateTime</td>
+                        </tr>
+                    
+                }
+            </tbody>
+        </table>
+        <div>
+            @Html.PagedListPager(Model, page => Url.Action("AdminProductOrder", new { page }))
+        </div>
+    </div>
+</div>
+
+
+<style>
+    h1 {
+        color: #5A6268; /* dark grey */
+        font-weight: bold;
+    }
+
+    .table {
+        margin-top: 20px;
+        border: none;
+    }
+
+    th {
+        color: #495057; /* Bootstrap default color for table heading */
+        border-bottom: 2px solid #dee2e6; /* Bootstrap default color for table border */
+    }
+
+    td {
+        color: #6c757d; /* Bootstrap secondary color */
+    }
+
+    .table-responsive {
+        border: none;
+    }
+
+    .pagination > li > a, .pagination > li > span {
+        color: #5A6268;
+        background-color: #FFF;
+        border: 1px solid #dee2e6;
+    }
+
+    .pagination > li:first-child > a, .pagination > li:first-child > span {
+        margin-left: 0;
+        border-top-left-radius: 4px;
+        border-bottom-left-radius: 4px;
+    }
+
+    .pagination > li:last-child > a, .pagination > li:last-child > span {
+        border-top-right-radius: 4px;
+        border-bottom-right-radius: 4px;
+    }
+
+    .pagination > li > a:hover, .pagination > li > span:hover, .pagination > li > a:focus, .pagination > li > span:focus {
+        color: #5A6268;
+        background-color: #eee;
+        border-color: #dee2e6;
+    }
+
+    .pagination > .active > a, .pagination > .active > span, .pagination > .active > a:hover, .pagination > .active > span:hover, .pagination > .active > a:focus, .pagination > .active > span:focus {
+        z-index: 3;
+        color: #fff;
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+    .pagination > .disabled > a, .pagination > .disabled > span, .pagination > .disabled > a:hover, .pagination > .disabled > span:hover, .pagination > .disabled > a:focus, .pagination > .disabled > span:focus {
+        color: #868e96;
+        background-color: #fff;
+        border-color: #dee2e6;
+    }
+
+    .pagination > li {
+        margin-right: 10px; /* Change this value to increase/decrease spacing between buttons */
+    }
+
+        .pagination > li > a, .pagination > li > span {
+            color: #5A6268;
+            background-color: #FFF;
+            border: 1px solid #dee2e6;
+            padding: 10px 20px; /* Change these values to increase/decrease button size */
+            font-size: 18px; /* Change this value to increase/decrease font size */
+        }
+</style>

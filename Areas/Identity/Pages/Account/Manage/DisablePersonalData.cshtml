@@ -1,0 +1,27 @@
+﻿@page
+@model AuthSystem.Areas.Identity.Pages.Account.Manage.DisablePersonalDataModel
+@{
+    ViewData["Title"] = "Disable Account";
+    ViewData["ActivePage"] = ManageNavPages.PersonalData;
+}
+
+<h3>@ViewData["Title"]</h3>
+
+<div class="row">
+    <div class="col-md-6">
+        <p>Disabling your account will restrict your access and prevent you from using certain features.</p>
+        <p>
+            <strong>Note: This action cannot be undone. If you wish to re-enable your account, you will need to contact the administrator.</strong>
+        </p>
+        <form id="disable-account" method="post">
+            <button class="btn btn-danger" type="submit">Disable My Account</button>
+        </form>
+        <div>
+            <p class="text-danger">@TempData["StatusMessage"]</p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

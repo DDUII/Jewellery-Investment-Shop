@@ -1,0 +1,45 @@
+﻿@model Assignment.Models.AllPawn
+
+@{
+    ViewData["Title"] = "Update Status";
+    Layout = "/Views/Shared/_GeneralLayout.cshtml";
+
+}
+
+
+<section class="position-relative py-4 py-xl-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-md-8 col-xl-6 text-center mx-auto">
+                <p class="w-lg-50"></p>
+            </div>
+        </div>
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-6 col-xl-4">
+                <div class="card mb-5">
+                    <div class="card-body d-flex flex-column align-items-center">
+                        <h2 style="font-family: initial;">Update Status Portal</h2>
+                        <form asp-controller="PawnAdmin" asp-action="UpdateStatus" method="post">
+                            <input type="hidden" name="pawnId" value="@Model.PawnId" />
+                            <h4 style="font-family: initial;">Pawn ID: @Model.PawnId</h4>
+                            <h4 style="font-family: initial;">Category: @Model.Category</h4>
+                            <h4 style="font-family: initial;">Current Status: @Model.Status</h4>
+                            <div class="mb-3">
+                                <select class="form-select" aria-label="Default select example" asp-for="Status">
+                                    <option selected disabled>Condition</option>
+                                    <option value="Rejected">Rejected</option>
+                                    <option value="Processing">Processing</option>
+                                    <option value="Loan Sanctioned">Loan Sanctioned</option>
+                                    <option value="Repaid">Repaid</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <button id="btnSubmit" type="submit" class="btn btn-primary d-block w-100" style="background-color: var(--bs-black); font-family: initial;">Update</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

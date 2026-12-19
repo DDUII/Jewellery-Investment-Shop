@@ -1,0 +1,121 @@
+﻿
+@{
+    ViewData["Title"] = "Jewellery";
+    Layout = "/Views/Shared/_GeneralLayout.cshtml";
+}
+
+@model Assignment.Models.JewelleryPawn
+
+<section class="position-relative py-4 py-xl-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-md-8 col-xl-6 text-center mx-auto">
+                <p class="w-lg-50"></p>
+            </div>
+        </div>
+    </div>
+    <div class="row d-flex justify-content-center">
+        <div class="col-md-6 col-xl-4">
+            <div class="card mb-5">
+                <div class="card-body d-flex flex-column align-items-center">
+                    <h2 style="font-family: initial;">Pawn Jewellery</h2>
+                    <form asp-controller="AfterLogin" asp-action="Jewellery" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <select class="form-select" aria-label="Default select example" asp-for="JewelleryType" required>
+                                <option selected disabled>Jewellery Type</option>
+                                <option value="Bracelet/Bangle">Bracelet/Bangle</option>
+                                <option value="Earrings">Earrings</option>
+                                <option value="Pendant/Necklace">Pendant/Necklace</option>
+                                <option value="Ring">Ring</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                        <div class="mb-3"><input id="itemBrand" class="form-control" placeholder="Jewellery Brand" name="Brand" value="@Model.ItemBrand" required /></div>
+                        <div class="mb-3">
+                            <select class="form-select" aria-label="Default select example" asp-for="GoldType" required>
+                                <option selected disabled>Gold Type</option>
+                                <option value="916/22k">916/22k</option>
+                                <option value="999/24k">999/24k</option>
+                            </select>
+                        </div>
+                        <div class="mb-3"><input id="itemWeight" class="form-control" placeholder="Weight (gram)" name="Weight" value="@Model.Weight" required /></div>
+                        <div class="mb-3">
+                            <select class="form-select" aria-label="Default select example" asp-for="Condition" required>
+                                <option selected disabled>Condition</option>
+                                <option value="Unused">Unused</option>
+                                <option value="Very Good">Very Good</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="haveAuthenticityCard" name="HaveAuthenticityCard" @(Model.HaveAuthenticityCard == "true" ? "checked" : "") value="true" />
+                                <label class="form-check-label" for="haveAuthenticityCard">
+                                    Have Authenticity Card
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="haveReceipt" name="HaveReceipt" @(Model.HaveReceipt == "true" ? "checked" : "") value="true" />
+                                <label class="form-check-label" for="haveReceipt">
+                                    Have Receipt
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="haveCertificate" name="HaveCertificate" @(Model.HaveCertificate == "true" ? "checked" : "") value="true" />
+                                <label class="form-check-label" for="haveCertificate">
+                                    Have Certificate
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="haveJewelleryBox" name="HaveJewelleryBox" @(Model.HaveJewelleryBox == "true" ? "checked" : "") value="true" />
+                                <label class="form-check-label" for="haveJewelleryBox">
+                                    Have Jewellery Box
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <textarea id="ItemDescription" class="form-control" placeholder="Description" name="Description" required>@Model.ItemDescription</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="uploadedImage" class="form-label">Upload Image</label>
+                            <input type="file" name="imageFile" class="form-control-file" id="uploadedImage" required />
+                        </div>
+                        <div class="mb-3">
+                            <button id="btnSubmit" type="submit" class="btn btn-primary d-block w-100" Style="background-color: var(--bs-black); font-family: initial;">Submit</button>
+                        </div>
+                    </form>
+
+                    <div class="mb-3">
+                        <label id="lblPrice" class="form-label"></label>
+                    </div>
+                    <div class="mb-3">
+                        <button id="btnCalculate" class="btn btn-primary d-block w-100" onclick="calculatePrice()" style="background-color: var(--bs-black); font-family: initial;"> Estimate Value </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function calculatePrice() {
+        var gram = document.getElementById("itemWeight").value;
+
+        // Make an AJAX request to the server to calculate the price
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "/AfterLogin/CalculatePrice?gram=" + gram, true);
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
+                var response = JSON.parse(xhr.responseText);
+                var price = response.totalPrice;
+                document.getElementById("lblPrice").textContent = "Estimate Value: $" + price.toFixed(2);
+            }
+        };
+        xhr.send();
+    }
+
+</script>
+
+

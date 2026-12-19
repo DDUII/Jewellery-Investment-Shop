@@ -1,0 +1,158 @@
+﻿@using Microsoft.Extensions.Options
+@inject IOptions<Assignment.Helper.StripeSetting> Stripe
+
+@{
+    ViewData["Title"] = "Payment Page";
+    Layout = "~/Views/Shared/_GeneralLayout.cshtml";
+}
+<style>
+    .card-container {
+        margin-top: 150px;
+    }
+
+    .card {
+        max-width: 400px;
+        margin: 0 auto;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .card-header {
+        background-color: #5469d4;
+        color: #fff;
+        padding: 20px;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    .payment-form {
+        margin-top: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .amount {
+        font-size: 24px;
+        font-weight: bold;
+    }
+     .stripe-button-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .stripe-button-el {
+        text-align: center;
+    }
+
+    .stripe-button-el button {
+        background-color: #6772e5;
+        color: #fff;
+        padding: 12px 24px;
+        font-size: 16px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        text-decoration: none;
+    }
+
+    .stripe-button-el button:hover {
+        background-color: #5469d4;
+    }
+
+   
+</style>
+
+<div class="container">
+    <div class="card-container">
+        <div class="card">
+            <div class="card-header">
+                Payment
+            </div>
+            <div class="card-body">
+                <form asp-action="Processing" asp-controller="Checkout" method="post" class="payment-form">
+                    <div class="form-group">
+                        <label for="amount">Amount:</label>
+                        <span class="amount">@ViewBag.total</span>
+                    </div>
+
+                    <div class="stripe-button-container">
+                        <script src="//checkout.stripe.com/v3/checkout.js" class="stripe-button"
+                            data-key="YOUR_STRIPE_PUBLISHABLE_KEY"
+                            data-amount="@(ViewBag.Total*100)"
+                            data-name="[Elite Equalties]"
+                            data-locale="en"
+                            data-description="Sample charge"
+@*                            data-image="https://stripe.com/img/documentation/checkout/marketplace.png"
+*@                            data-zip-code="true">
+                        </script>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts {
+    <script>
+        // Replace 'YOUR_PUBLISHABLE_KEY' with your actual publishable key from Stripe
+        Stripe.setPublishableKey('YOUR_STRIPE_PUBLISHABLE_KEY');
+    </script>
+}
+
+
+
+@*
+
+@using Microsoft.Extensions.Options
+@inject IOptions<Assignment.Helper.StripeSetting> Stripe
+@{
+    ViewData["Title"] = "Home Page";
+}
+@{
+    ViewData["Title"] = "Index";
+}@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<div class="text-center">
+    <button id="checkout-button">Pay</button>
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        // Create an instance of the Stripe object with your publishable API key
+        var stripe = Stripe('YOUR_STRIPE_PUBLISHABLE_KEY');
+        var checkoutButton = document.getElementById('checkout-button');
+
+        checkoutButton.addEventListener('click', function () {
+            // Create a new Checkout Session using the server-side endpoint you
+            // created in step 3.
+            fetch('/Checkout/Processing', {
+                method: 'POST',
+            })
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (session) {
+                    return stripe.redirectToCheckout({ sessionId: session.id });
+                })
+                .then(function (result) {
+                    // If `redirectToCheckout` fails due to a browser or network
+                    // error, you should display the localized error message to your
+                    // customer using `error.message`.
+                    if (result.error) {
+                        alert(result.error.message);
+                    }
+                })
+                .catch(function (error) {
+                    console.error('Error:', error);
+                });
+        });
+    </script>
+</div>
+*@

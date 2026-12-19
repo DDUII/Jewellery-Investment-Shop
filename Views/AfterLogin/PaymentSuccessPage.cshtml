@@ -1,0 +1,76 @@
+﻿
+@{
+    ViewData["Title"] = "PaymentSuccessPage";
+    Layout = "~/Views/Shared/_GeneralLayout.cshtml";
+}
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 mx-auto mt-5">
+            <div class="payment">
+                <div class="payment_header">
+                    <div class="check"><i class="fa fa-check" aria-hidden="true"></i></div>
+                </div>
+                <div class="content">
+                    <h1>Payment Success !</h1>
+                    <p>
+                        We appreciate your business! If you have any questions, please email
+                        your-email@example.com
+                    </p>
+                    <a class="btn btn-primary" href="@Url.Action("Back", "AfterLogin")" role="button">Back</a>
+                </div>
+                <style>
+                    .payment {
+                        height: 280px;
+                        background: #fff;
+                    }
+
+                    .payment_header {
+                        padding: 20px;
+                        border-radius: 20px 20px 0px 0px;
+                    }
+
+                    .check {
+                        margin: 0px auto;
+                        width: 50px;
+                        height: 50px;
+                        border-radius: 100%;
+                        background: #fff;
+                        text-align: center;
+                    }
+
+                        .check i {
+                            vertical-align: middle;
+                            line-height: 50px;
+                            font-size: 30px;
+                        }
+
+                    .content {
+                        text-align: center;
+                    }
+
+                        .content h1 {
+                            font-size: 25px;
+                            padding-top: 25px;
+                        }
+
+                    .aw {
+                        width: 200px;
+                        height: 35px;
+                        color: #fff;
+                        border-radius: 30px;
+                        padding: 5px 10px;
+                        background: #000000;
+                        transition: all ease-in-out 0.3s;
+                    }
+
+                    .aw {
+                        text-decoration: none;
+                        background: #000;
+                    }
+                </style>
+            </div>
+        </div>
+    </div>
+</div>

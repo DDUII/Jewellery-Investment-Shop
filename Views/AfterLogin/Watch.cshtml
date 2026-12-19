@@ -1,0 +1,76 @@
+﻿
+@{
+    ViewData["Title"] = "Watch";
+    Layout = "/Views/Shared/_GeneralLayout.cshtml";
+}
+
+@model Assignment.Models.WatchPawn
+
+<section class="position-relative py-4 py-xl-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-md-8 col-xl-6 text-center mx-auto">
+                <p class="w-lg-50"></p>
+            </div>
+        </div>
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-6 col-xl-4">
+                <div class="card mb-5">
+                    <div class="card-body d-flex flex-column align-items-center">
+                        <h2 style="font-family: initial;">Pawn Branded Watch</h2>
+                        <form asp-controller="AfterLogin" asp-action="Watch" method="post" enctype="multipart/form-data">
+                            <div class="mb-3"><input id="itemBrand" class="form-control" placeholder="Watch Brand" name="Brand" value="@Model.Brand" /></div>
+                            <div class="mb-3"><input id="itemName" class="form-control" placeholder="Item Name" asp-for="ItemName" /></div>
+                            <div class="mb-3">
+                                <select class="form-select" aria-label="Default select example" asp-for="Condition">
+                                    <option selected disabled>Condition</option>
+                                    <option value="Unused">Unused</option>
+                                    <option value="Very Good">Very Good</option>
+                                    <option value="Good">Good</option>
+                                    <option value="Fair">Fair</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="haveAuthenticityCard" name="HaveAuthenticityCard" @(Model.HaveAuthenticityCard == "true" ? "checked" : "") value="true" />
+                                    <label class="form-check-label" for="haveAuthenticityCard">
+                                        Have Authenticity Card
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="haveDustBag" name="HaveDustBag" @(Model.HaveDustBag == "true" ? "checked" : "") value="true" />
+                                    <label class="form-check-label" for="haveDustBag">
+                                        Have Dust Bag
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="haveOriginalBox" name="HaveOriginalBox" @(Model.HaveOriginalBox == "true" ? "checked" : "") value="true" />
+                                    <label class="form-check-label" for="haveOriginalBox">
+                                        Have Original Box
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="haveReceipt" name="HaveReceipt" @(Model.HaveReceipt == "true" ? "checked" : "") value="true" />
+                                    <label class="form-check-label" for="haveReceipt">
+                                        Have Receipt
+                                    </label>
+                                </div>
+
+                            </div>
+                            <div class="mb-3">
+                                <label for="uploadedImage" class="form-label">Upload Image</label>
+                                <input type="file" name="imageFile" class="form-control-file" id="uploadedImage" />
+                            </div>
+
+                            <div class="mb-3">
+                                <button id="btnSubmit" type="submit" class="btn btn-primary d-block w-100" Style="background-color: var(--bs-black); font-family: initial;">Submit</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+

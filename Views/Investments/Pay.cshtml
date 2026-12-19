@@ -1,0 +1,42 @@
+﻿@using Microsoft.Extensions.Options
+@inject IOptions<Assignment.Helper.StripeSetting> Stripe
+
+@{
+    ViewData["Title"] = "Payment Page";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="text-center">
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        // Create an instance of the Stripe object with your publishable API key
+        var stripe = Stripe('YOUR_STRIPE_PUBLISHABLE_KEY');
+
+        var paymentButton = document.getElementById('paymentButton');
+
+        paymentButton.addEventListener('click', function () {
+            fetch('/Investments/CreateSession', {  
+                method: 'POST',
+            })
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (session) {
+                    return stripe.redirectToCheckout({ sessionId: session.id });
+                })
+                .then(function (result) {
+                    if (result.error) {
+                        alert(result.error.message);
+                    }
+                })
+                .catch(function (error) {
+                    console.error('Error:', error);
+                });
+        });
+    </script>
+</div>
+@section scripts {
+    <script>
+        Stripe.setPublishableKey('YOUR_STRIPE_PUBLISHABLE_KEY');
+    </script>
+}

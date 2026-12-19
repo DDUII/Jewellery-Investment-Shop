@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Pawn Record List";
+    Layout = "/Views/Shared/_GeneralLayout.cshtml";
+
+}
+@model List<Assignment.Models.AllPawn>
+
+@functions {
+    public bool ShouldDisplayOfferLink(string status)
+    {
+        return status == "Record Created"; // Replace "CertainStatus" with the desired status
+    }
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col" style="text-align:center;font-family:initial;">
+            <h3>Pawn Record List</h3>
+        </div>
+    </div>
+</div>
+<div class="table-responsive" style="margin-top:5%;margin-left:5%;margin-right:5%;">
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Pawn ID</th>
+                <th scope="col">Item Name</th>
+                <th scope="col">Category</th>
+                <th scope="col">Status</th>
+                <th scope="auto">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="align-middle">
+                        <p class="mb-0" style="font-weight: 500;">@item.PawnId</p>
+                    </td>
+                    <td class="align-middle">
+                        <p class="mb-0" style="font-weight: 500;">@item.ItemName</p>
+                    </td>
+                    <td class="align-middle">
+                        <p class="mb-0" style="font-weight: 500;">@item.Category</p>
+                    </td>
+                    <td class="align-middle">
+                        <p class="mb-0" style="font-weight: 500;">@item.Status</p>
+                    </td>
+                    <td class="align-middle">
+                        <a href="@Url.Action("Details", "PawnAdmin", new { id = item.PawnId , category = item.Category })"><i class="fas fa-info" style="color: #000000;margin:3%"></i></a>
+                        @if (ShouldDisplayOfferLink(item.Status))
+                        {
+                            <a href="@Url.Action("Offer", "PawnAdmin", new { id = item.PawnId })"><i class="fa-solid fa-money-bill" style="color: #000000;margin:3%"></i></a>
+                        }
+                        <a href="@Url.Action("UpdateStatus", "PawnAdmin", new { id = item.PawnId })"><i class="fas fa-pen" style="color: #000000;margin:3%"></i></a>
+                        <a href="@Url.Action("Archive", "PawnAdmin", new { id = item.PawnId })"><i class="fa-sharp fa-solid fa-box-archive" style="color: #000000;margin:3%"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
