@@ -61,3 +61,10 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+# Only affects the Languages bar on GitHub, not how the project runs
+*.css linguist-vendored
+*.scss linguist-vendored
+*.less linguist-vendored
+*.cshtml -linguist-detectable
+wwwroot/** linguist-vendored
